@@ -15,9 +15,12 @@ use App\Http\Controllers\RecruitmentController;
 use App\Http\Controllers\LoanController;
 use App\Http\Controllers\NoticeController;
 use App\Http\Controllers\CompanyAssetController;
+use App\Http\Controllers\AssetAssignController;
 use App\Http\Controllers\TrainingController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\PerformanceController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ExitController;
 
 Auth::routes();
 
@@ -64,7 +67,8 @@ Route::prefix('payroll')->name('payroll.')->group(function () {
     Route::get('/sheet/{month}', [PayrollController::class, 'downloadSheet'])
         ->name('sheet');
 
-    Route::get('/{id}/payslip', [PayrollController::class, 'downloadPayslip'])
+    // payslip
+    Route::get('/{payroll}/payslip', [PayrollController::class, 'payslip'])
         ->name('payslip');
 
     Route::get('/{payroll}', [PayrollController::class, 'show'])
@@ -143,12 +147,25 @@ Route::middleware(['auth'])->group(function () {
 // ==================== COMPANY ASSETS ====================
 Route::middleware(['auth'])->group(function () {
     Route::resource('company-assets', CompanyAssetController::class);
+    Route::resource('asset-assigns', AssetAssignController::class);
 });
 
 // ==================== TRAINING & PROMOTION ====================
 Route::middleware(['auth'])->group(function () {
     Route::resource('trainings', TrainingController::class);
     Route::resource('promotions', PromotionController::class);
+});
+
+// ==================== EMPLOYEE EXIT ====================
+Route::middleware(['auth'])->group(function () {
+    Route::post('exits/{employeeExit}/complete', [ExitController::class, 'complete'])
+        ->name('exits.complete');
+
+    Route::post('exits/{employeeExit}/cancel', [ExitController::class, 'cancel'])
+        ->name('exits.cancel');
+
+    Route::resource('exits', ExitController::class)
+        ->parameters(['exits' => 'employeeExit']);
 });
 
 // ==================== NOTICE ====================
@@ -192,4 +209,15 @@ Route::middleware(['auth'])->prefix('performance')->name('performance.')->group(
 
     Route::delete('/goals/{goal}', [PerformanceController::class, 'destroyGoal'])
         ->name('goals.destroy');
+});
+
+// ==================== REPORTS ====================
+Route::middleware(['auth'])->prefix('reports')->name('reports.')->group(function () {
+    Route::get('/',               [ReportController::class, 'index'])->name('index');
+    Route::get('/salary',         [ReportController::class, 'salary'])->name('salary');
+    Route::get('/payroll',        [ReportController::class, 'payroll'])->name('payroll');
+    Route::get('/loan',           [ReportController::class, 'loan'])->name('loan');
+    Route::get('/salary/export',  [ReportController::class, 'exportSalary'])->name('salary.export');
+    Route::get('/payroll/export', [ReportController::class, 'exportPayroll'])->name('payroll.export');
+    Route::get('/loan/export',    [ReportController::class, 'exportLoan'])->name('loan.export');
 });

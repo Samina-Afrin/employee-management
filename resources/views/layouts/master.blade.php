@@ -100,6 +100,7 @@
                             <span>Attendance</span>
                         </a>
                     </li>
+
                     <li class="sidebar-menu-item">
                         <a href="{{ url('/leave') }}"
                            class="sidebar-menu-link {{ request()->is('leave*') ? 'active' : '' }}">
@@ -115,6 +116,7 @@
                             <span>Payroll</span>
                         </a>
                     </li>
+
                     <li class="sidebar-menu-item">
                         <a href="{{ route('recruitment.index') }}"
                            class="sidebar-menu-link {{ request()->is('recruitment*') ? 'active' : '' }}">
@@ -122,6 +124,7 @@
                             <span>Recruitment</span>
                         </a>
                     </li>
+
                     <li class="sidebar-menu-item">
                         <a href="{{ route('loan.index') }}"
                            class="sidebar-menu-link {{ request()->is('loan*') ? 'active' : '' }}">
@@ -131,12 +134,46 @@
                     </li>
 
                     <li class="sidebar-menu-item">
-                        <a href="{{ route('company-assets.index') }}"
-                           class="sidebar-menu-link {{ request()->is('company-assets*') ? 'active' : '' }}">
-                            <i class="bi bi-laptop"></i>
-                            <span>Company Assets</span>
+                        <a class="sidebar-menu-link d-flex justify-content-between align-items-center
+                                  {{ request()->is('company-assets*') || request()->is('asset-assigns*') ? 'active' : '' }}"
+                           data-bs-toggle="collapse"
+                           href="#companyAssetsSubmenu"
+                           role="button"
+                           aria-expanded="{{ request()->is('company-assets*') || request()->is('asset-assigns*') ? 'true' : 'false' }}"
+                           aria-controls="companyAssetsSubmenu">
+                            <span>
+                                <i class="bi bi-box-seam-fill"></i>
+                                <span>Company Assets</span>
+                            </span>
+                            <i class="bi bi-chevron-down small"></i>
                         </a>
+
+                        <div class="collapse {{ request()->is('company-assets*') || request()->is('asset-assigns*') ? 'show' : '' }}"
+                             id="companyAssetsSubmenu">
+                            <ul class="list-unstyled ps-4 mt-1" style="font-size: .85rem;">
+
+                                <li class="mb-1">
+                                    <a href="{{ route('company-assets.index') }}"
+                                       class="sidebar-menu-link py-1
+                                              {{ request()->is('company-assets*') ? 'active' : '' }}">
+                                        <i class="bi bi-box-seam"></i>
+                                        <span>Asset List</span>
+                                    </a>
+                                </li>
+
+                                <li class="mb-1">
+                                    <a href="{{ route('asset-assigns.index') }}"
+                                       class="sidebar-menu-link py-1
+                                              {{ request()->is('asset-assigns*') ? 'active' : '' }}">
+                                        <i class="bi bi-person-tag"></i>
+                                        <span>Asset Assign</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
                     </li>
+
                     <li class="sidebar-menu-item">
                         <a href="{{ route('trainings.index') }}"
                            class="sidebar-menu-link {{ request()->is('trainings*') ? 'active' : '' }}">
@@ -144,11 +181,20 @@
                             <span>Training</span>
                         </a>
                     </li>
+
                     <li class="sidebar-menu-item">
                         <a href="{{ route('promotions.index') }}"
                            class="sidebar-menu-link {{ request()->is('promotions*') ? 'active' : '' }}">
                             <i class="bi bi-arrow-up-right-square"></i>
                             <span>Promotion</span>
+                        </a>
+                    </li>
+
+                    <li class="sidebar-menu-item">
+                        <a href="{{ route('exits.index') }}"
+                           class="sidebar-menu-link {{ request()->is('exits*') ? 'active' : '' }}">
+                            <i class="bi bi-box-arrow-right"></i>
+                            <span>Employee Exit</span>
                         </a>
                     </li>
 
@@ -193,7 +239,6 @@
                             </ul>
                         </div>
                     </li>
-                    {{-- ==================== END PERFORMANCE ==================== --}}
 
                     <li class="sidebar-menu-item">
                         <a href="{{ route('notice.index') }}"
@@ -202,6 +247,57 @@
                             <span>Notice</span>
                         </a>
                     </li>
+
+                    {{-- ==================== REPORTS (Collapsible) ==================== --}}
+                    <li class="sidebar-menu-item">
+                        <a class="sidebar-menu-link d-flex justify-content-between align-items-center
+                                  {{ request()->is('reports*') ? 'active' : '' }}"
+                           data-bs-toggle="collapse"
+                           href="#reportsSubmenu"
+                           role="button"
+                           aria-expanded="{{ request()->is('reports*') ? 'true' : 'false' }}"
+                           aria-controls="reportsSubmenu">
+                            <span>
+                                <i class="bi bi-file-earmark-bar-graph-fill"></i>
+                                <span>Reports</span>
+                            </span>
+                            <i class="bi bi-chevron-down small"></i>
+                        </a>
+
+                        <div class="collapse {{ request()->is('reports*') ? 'show' : '' }}"
+                             id="reportsSubmenu">
+                            <ul class="list-unstyled ps-4 mt-1" style="font-size: .85rem;">
+
+                                <li class="mb-1">
+                                    <a href="{{ route('reports.index') }}"
+                                       class="sidebar-menu-link py-1
+                                              {{ request()->routeIs('reports.index') ? 'active' : '' }}">
+
+                                    </a>
+                                </li>
+
+                                <li class="mb-1">
+                                    <a href="{{ route('reports.payroll') }}"
+                                       class="sidebar-menu-link py-1
+                                              {{ request()->routeIs('reports.payroll') ? 'active' : '' }}">
+                                        <i class="bi bi-receipt"></i>
+                                        <span>Payroll Report</span>
+                                    </a>
+                                </li>
+
+                                <li class="mb-1">
+                                    <a href="{{ route('reports.loan') }}"
+                                       class="sidebar-menu-link py-1
+                                              {{ request()->routeIs('reports.loan') ? 'active' : '' }}">
+                                        <i class="bi bi-cash-coin"></i>
+                                        <span>Loan Report</span>
+                                    </a>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </li>
+                    {{-- ==================== END REPORTS ==================== --}}
 
                 </ul>
             </div>

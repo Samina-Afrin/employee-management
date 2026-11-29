@@ -2,56 +2,37 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CompanyAsset extends Model
 {
-    use SoftDeletes;
-
-    protected $table = 'company_assets';
+    use HasFactory, SoftDeletes;
 
     protected $fillable = [
         'asset_code',
         'asset_name',
         'category',
         'serial_number',
-        'employee_id',
-        'given_date',
-        'return_date',
         'status',
-        'note',
     ];
 
     protected $casts = [
-        'given_date'  => 'date',
-        'return_date' => 'date',
-        'status'      => 'integer',
+        'status' => 'integer',
     ];
 
-    
-    public const STATUS_AVAILABLE = 1;
-    public const STATUS_ASSIGNED  = 2;
-    public const STATUS_DAMAGED   = 3;
-
-    public static function statusLabels(): array
+    // একটি asset-এর একাধিক assign থাকতে পারে
+    public function assigns()
     {
-        return [
-            self::STATUS_AVAILABLE => 'Available',
-            self::STATUS_ASSIGNED  => 'Assigned',
-            self::STATUS_DAMAGED   => 'Damaged',
-        ];
+        return $this->hasMany(AssetAssign::class, 'asset_id');
     }
 
-    public function employee(): BelongsTo
+    // বর্তমানে কে ধরে আছে (সর্বশেষ active assign)
+    public function currentAssign()
     {
-        return $this->belongsTo(Employee::class);
-    }
-
-    
-    public function isAssigned(): bool
-    {
-        return $this->status === self::STATUS_ASSIGNED && $this->employee_id !== null;
+        return $this->hasOne(AssetAssign::class, 'asset_id')
+            ->where('status', 1)
+            ->latestOfMany();
     }
 }

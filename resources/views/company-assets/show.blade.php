@@ -1,22 +1,36 @@
 @extends('layouts.master')
-
+@section('title', 'Asset Details')
 @section('content')
-<div class="container">
-    <h3>Asset Details</h3>
+<div class="container-fluid">
+    <h4>Asset: {{ $companyAsset->asset_name }}</h4>
+    <a href="{{ route('company-assets.index') }}" class="btn btn-secondary mb-3">Back</a>
 
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>Code:</strong> {{ $companyAsset->asset_code }}</p>
+            <p><strong>Category:</strong> {{ $companyAsset->category }}</p>
+            <p><strong>Serial:</strong> {{ $companyAsset->serial_number }}</p>
+            <p><strong>Status:</strong> {{ $companyAsset->status ? 'Active' : 'Inactive' }}</p>
+        </div>
+    </div>
+
+    <h5>Assign History</h5>
     <table class="table table-bordered">
-        <tr><th>Code</th><td>{{ $companyAsset->asset_code }}</td></tr>
-        <tr><th>Name</th><td>{{ $companyAsset->asset_name }}</td></tr>
-        <tr><th>Category</th><td>{{ $companyAsset->category }}</td></tr>
-        <tr><th>Serial</th><td>{{ $companyAsset->serial_number }}</td></tr>
-        <tr><th>Employee</th><td>{{ $companyAsset->employee->name ?? '—' }}</td></tr>
-        <tr><th>Given Date</th><td>{{ $companyAsset->given_date?->format('Y-m-d') }}</td></tr>
-        <tr><th>Return Date</th><td>{{ $companyAsset->return_date?->format('Y-m-d') }}</td></tr>
-        <tr><th>Status</th><td>{{ \App\Models\CompanyAsset::statusLabels()[$companyAsset->status] }}</td></tr>
-        <tr><th>Note</th><td>{{ $companyAsset->note }}</td></tr>
+        <thead><tr><th>#</th><th>Assigned To</th><th>Asset Name</th><th>Assign Date</th><th>Return Date</th><th>Status</th></tr></thead>
+        <tbody>
+            @forelse($companyAsset->assigns as $i => $as)
+                <tr>
+                    <td>{{ $i+1 }}</td>
+                    <td>{{ $as->assigned_to }}</td>
+                    <td>{{ $as->asset_name }}</td>
+                    <td>{{ $as->assign_date?->format('d-M-Y') }}</td>
+                    <td>{{ $as->return_date?->format('d-M-Y') }}</td>
+                    <td>{{ $as->status ? 'Assigned' : 'Returned' }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="6" class="text-center">No assign history.</td></tr>
+            @endforelse
+        </tbody>
     </table>
-
-    <a href="{{ route('company-assets.index') }}" class="btn btn-secondary">Back</a>
-    <a href="{{ route('company-assets.edit', $companyAsset) }}" class="btn btn-warning">Edit</a>
 </div>
 @endsection
