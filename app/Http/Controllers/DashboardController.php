@@ -8,6 +8,7 @@ use App\Models\Designation;
 use App\Models\Attendance;
 use App\Models\Leave;
 use App\Models\Payroll;
+use App\Models\Notice;
 use Carbon\Carbon;
 
 class DashboardController extends Controller
@@ -41,14 +42,14 @@ class DashboardController extends Controller
             ->where('year', $currentYear)
             ->sum('net_salary');
 
-        // ===== NEW: Current month payroll records list =====
+        // Current month payroll records list
         $currentMonthPayrolls = Payroll::with('employee.department')
             ->where('month', $currentMonth)
             ->where('year', $currentYear)
             ->orderByDesc('created_at')
             ->get();
 
-        // ===== NEW: Payroll summary by status (current month) =====
+        // Payroll summary by status (current month)
         $payrollStatusSummary = [
             'total'     => $currentMonthPayrolls->count(),
             'pending'   => $currentMonthPayrolls->where('status', 'pending')->count(),
@@ -66,6 +67,17 @@ class DashboardController extends Controller
         $recentEmployees = Employee::latest()->take(5)->get();
         $recentLeaves = Leave::with('employee')->latest()->take(5)->get();
         $recentPayrolls = Payroll::with('employee')->latest()->take(5)->get();
+
+        // ===== Recent Notices =====
+        // scopeActive ব্যবহার করছি যাতে expired notice বাদ যায়
+        $notices = Notice::with('poster')
+            ->active()
+            ->orderBy('notice_date', 'desc')
+            ->take(5)
+            ->get();
+
+        // ===== DEBUG (প্রয়োজনে uncomment করুন) =====
+        // dd($notices->count(), $notices->toArray());
 
         // Time zone data
         $now = Carbon::now();
@@ -90,6 +102,7 @@ class DashboardController extends Controller
             'recentEmployees',
             'recentLeaves',
             'recentPayrolls',
+            'notices',
             'now',
             'timezone',
             'utcTime',

@@ -4,6 +4,8 @@
 
 @section('content')
 <div class="container-fluid">
+
+    {{-- Header --}}
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4>Notice List</h4>
         <a href="{{ route('notice.create') }}" class="btn btn-success">
@@ -11,10 +13,12 @@
         </a>
     </div>
 
+    {{-- Success Message --}}
     @if(session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
+    {{-- Filter Form --}}
     <form method="GET" class="row g-2 mb-3">
         <div class="col-md-4">
             <input type="text" name="search" class="form-control"
@@ -34,6 +38,7 @@
         </div>
     </form>
 
+    {{-- Notice Table --}}
     <div class="table-responsive">
         <table class="table table-bordered table-striped align-middle">
             <thead class="table-dark">
@@ -52,9 +57,9 @@
                 <tr>
                     <td>{{ $notices->firstItem() + $i }}</td>
                     <td>{{ $n->title }}</td>
-                    <td>{{ $n->notice_date?->format('d M Y') }}</td>
+                    <td>{{ $n->notice_date?->format('d M Y') ?? '—' }}</td>
                     <td>{{ $n->expire_date?->format('d M Y') ?? '—' }}</td>
-                    <td>{{ $n->poster->name ?? '—' }}</td>
+                    <td>{{ $n->poster?->name ?? '—' }}</td>
                     <td>
                         @if($n->status == 1)
                             <span class="badge bg-success">Active</span>

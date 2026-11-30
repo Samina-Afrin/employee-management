@@ -201,6 +201,74 @@
     </div>
 </div>
 
+<!-- ================= Notice List Section ================= -->
+<div class="row g-3 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h6 class="mb-0">
+                    <i class="bi bi-megaphone-fill text-warning"></i> Recent Notices
+                    @if($notices->count() > 0)
+                        <span class="badge bg-warning text-dark ms-1">{{ $notices->count() }}</span>
+                    @endif
+                </h6>
+                <a href="{{ route('notice.index') }}" class="btn btn-sm btn-outline-primary">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Title</th>
+                                <th>Notice Date</th>
+                                <th>Expire Date</th>
+                                <th>Posted By</th>
+                                <th>Status</th>
+                                <th class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($notices as $i => $n)
+                                <tr>
+                                    <td>{{ $i + 1 }}</td>
+                                    <td>{{ $n->title }}</td>
+                                    <td>{{ $n->notice_date?->format('d M Y') ?? '—' }}</td>
+                                    <td>{{ $n->expire_date?->format('d M Y') ?? '—' }}</td>
+                                    <td>{{ $n->poster?->name ?? '—' }}</td>
+                                    <td>
+                                        @if($n->status == 1)
+                                            <span class="badge bg-success">Active</span>
+                                        @else
+                                            <span class="badge bg-secondary">Hidden</span>
+                                        @endif
+                                    </td>
+                                    <td class="text-center">
+                                        <a href="{{ route('notice.show', $n) }}" class="btn btn-sm btn-info">
+                                            <i class="bi bi-eye"></i> View
+                                        </a>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">
+                                        <i class="bi bi-inbox fs-3 d-block mb-1"></i>
+                                        No notices available.
+                                        <br>
+                                        <small>
+                                            <a href="{{ route('notice.create') }}">Create your first notice</a>
+                                        </small>
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- ================= Row 3: Department-wise & Recent Data ================= -->
 <div class="row g-3 mb-4">
     <div class="col-lg-6">

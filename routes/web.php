@@ -21,6 +21,7 @@ use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\PerformanceController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ExitController;
+use App\Http\Controllers\ResignationController;
 
 Auth::routes();
 
@@ -166,6 +167,25 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('exits', ExitController::class)
         ->parameters(['exits' => 'employeeExit']);
+});
+
+// ==================== EMPLOYEE RESIGNATION ====================
+Route::middleware('auth')->prefix('resignations')->name('resignations.')->group(function () {
+    Route::get('/', [ResignationController::class, 'index'])->name('index');
+    Route::get('/create', [ResignationController::class, 'create'])->name('create');
+    Route::post('/', [ResignationController::class, 'store'])->name('store');
+
+    Route::get('/{resignation}', [ResignationController::class, 'show'])->name('show');
+    Route::get('/{resignation}/edit', [ResignationController::class, 'edit'])->name('edit');
+    Route::put('/{resignation}', [ResignationController::class, 'update'])->name('update');
+    Route::delete('/{resignation}', [ResignationController::class, 'destroy'])->name('destroy');
+
+    Route::post('/{resignation}/manager-approve', [ResignationController::class, 'managerApprove'])->name('manager.approve');
+    Route::post('/{resignation}/manager-reject', [ResignationController::class, 'managerReject'])->name('manager.reject');
+    Route::post('/{resignation}/hr-approve', [ResignationController::class, 'hrApprove'])->name('hr.approve');
+    Route::post('/{resignation}/hr-reject', [ResignationController::class, 'hrReject'])->name('hr.reject');
+    Route::post('/{resignation}/withdraw', [ResignationController::class, 'withdraw'])->name('withdraw');
+    Route::post('/{resignation}/start-exit', [ResignationController::class, 'startExit'])->name('start-exit');
 });
 
 // ==================== NOTICE ====================

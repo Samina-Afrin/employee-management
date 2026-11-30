@@ -14,7 +14,7 @@
 
 <div class="payslip-box">
     <div class="text-center mb-3">
-        <h3 class="mb-1">Employee Management System</h3>
+        <h3 class="mb-1">MIDAS Financing PLC</h3>
         <h5 class="text-muted">Payslip - {{ date('F', mktime(0,0,0,$payroll->month,1)) }} {{ $payroll->year }}</h5>
     </div>
 

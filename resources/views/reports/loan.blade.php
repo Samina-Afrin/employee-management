@@ -5,6 +5,7 @@
 @section('content')
 <div class="container-fluid">
 
+    {{-- Header --}}
     <div class="d-flex justify-content-between align-items-center mb-3">
         <div>
             <h4 class="mb-1">Loan Report</h4>
@@ -17,6 +18,7 @@
         </div>
     </div>
 
+    {{-- Filter Form --}}
     <form method="GET" class="row g-2 mb-3">
         <div class="col-md-3">
             <select name="status" class="form-select">
@@ -30,13 +32,47 @@
         <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
     </form>
 
-    <div class="row g-2 mb-3">
-        <div class="col-md-3"><div class="card bg-light"><div class="card-body p-2 text-center"><small>Total Loans</small><h5 class="mb-0">{{ $summary['count'] }}</h5></div></div></div>
-        <div class="col-md-3"><div class="card bg-light"><div class="card-body p-2 text-center"><small>Total Amount</small><h5 class="mb-0">৳{{ number_format($summary['total_amount'], 2) }}</h5></div></div></div>
-        <div class="col-md-3"><div class="card bg-light"><div class="card-body p-2 text-center"><small>Approved / Pending / Paid</small><h5 class="mb-0"><span class="text-success">{{ $summary['approved_count'] }}</span> / <span class="text-warning">{{ $summary['pending_count'] }}</span> / <span class="text-primary">{{ $summary['paid_count'] }}</span></h5></div></div></div>
-        <div class="col-md-3"><div class="card bg-light"><div class="card-body p-2 text-center"><small>Outstanding</small><h5 class="mb-0">৳{{ number_format($summary['total_amount'] - $summary['paid_total'], 2) }}</h5></div></div></div>
+    
+    <div class="row g-2 mb-3" id="summaryRow">
+        <div class="col-md-3 summary-col">
+            <div class="card bg-light">
+                <div class="card-body p-2 text-center">
+                    <small>Total Loans</small>
+                    <h5 class="mb-0">{{ $summary['count'] }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 summary-col">
+            <div class="card bg-light">
+                <div class="card-body p-2 text-center">
+                    <small>Total Amount</small>
+                    <h5 class="mb-0">৳{{ number_format($summary['total_amount'], 2) }}</h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 summary-col">
+            <div class="card bg-light">
+                <div class="card-body p-2 text-center">
+                    <small>Approved / Pending / Paid</small>
+                    <h5 class="mb-0">
+                        <span class="text-success">{{ $summary['approved_count'] }}</span> /
+                        <span class="text-warning">{{ $summary['pending_count'] }}</span> /
+                        <span class="text-primary">{{ $summary['paid_count'] }}</span>
+                    </h5>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 summary-col">
+            <div class="card bg-light">
+                <div class="card-body p-2 text-center">
+                    <small>Outstanding</small>
+                    <h5 class="mb-0">৳{{ number_format($summary['total_amount'] - $summary['paid_total'], 2) }}</h5>
+                </div>
+            </div>
+        </div>
     </div>
 
+    {{-- Loan Table --}}
     <div class="card shadow-sm">
         <div class="card-body p-0">
             <div class="table-responsive">
@@ -77,6 +113,57 @@
 </div>
 
 @push('styles')
-<style>@media print { .sidebar-wrapper, .navbar-custom, .footer-custom, .btn, form { display: none !important; } .main-wrapper { margin: 0 !important; } }</style>
+<style>
+/* ===== Print CSS ===== */
+@media print {
+
+    
+    .sidebar-wrapper,
+    .navbar-custom,
+    .footer-custom,
+    .btn,
+    form,
+    .pagination {
+        display: none !important;
+    }
+
+    .main-wrapper { margin: 0 !important; }
+
+    
+    #summaryRow {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 4px !important;
+        width: 100% !important;
+    }
+    #summaryRow .summary-col {
+        flex: 0 0 25% !important;
+        max-width: 25% !important;
+        width: 25% !important;
+    }
+    #summaryRow .card {
+        border: 1px solid #999 !important;
+        box-shadow: none !important;
+        height: 100% !important;
+    }
+    #summaryRow .card-body {
+        padding: 6px !important;
+    }
+    #summaryRow small {
+        font-size: 10px !important;
+        display: block !important;
+    }
+    #summaryRow h5 {
+        font-size: 13px !important;
+        margin-top: 2px !important;
+    }
+
+    
+    thead { display: table-header-group; }
+    tr { page-break-inside: avoid; }
+
+    .card { box-shadow: none !important; }
+}
+</style>
 @endpush
 @endsection

@@ -190,15 +190,11 @@
                         </a>
                     </li>
 
-                    <li class="sidebar-menu-item">
-                        <a href="{{ route('exits.index') }}"
-                           class="sidebar-menu-link {{ request()->is('exits*') ? 'active' : '' }}">
-                            <i class="bi bi-box-arrow-right"></i>
-                            <span>Employee Exit</span>
-                        </a>
-                    </li>
+                  
 
-                    {{-- ==================== PERFORMANCE (NEW - Collapsible) ==================== --}}
+                   
+
+                    
                     <li class="sidebar-menu-item">
                         <a class="sidebar-menu-link d-flex justify-content-between align-items-center
                                   {{ request()->is('performance*') ? 'active' : '' }}"
@@ -248,7 +244,7 @@
                         </a>
                     </li>
 
-                    {{-- ==================== REPORTS (Collapsible) ==================== --}}
+                    
                     <li class="sidebar-menu-item">
                         <a class="sidebar-menu-link d-flex justify-content-between align-items-center
                                   {{ request()->is('reports*') ? 'active' : '' }}"
@@ -297,7 +293,22 @@
                             </ul>
                         </div>
                     </li>
-                    {{-- ==================== END REPORTS ==================== --}}
+                       <li class="sidebar-menu-item">
+                        <a href="{{ route('exits.index') }}"
+                           class="sidebar-menu-link {{ request()->is('exits*') ? 'active' : '' }}">
+                            <i class="bi bi-box-arrow-right"></i>
+                            <span>Employee Exit</span>
+                        </a>
+                    </li>
+                    
+                    <li class="sidebar-menu-item">
+                        <a href="{{ route('resignations.index') }}"
+                           class="sidebar-menu-link {{ request()->is('resignations*') ? 'active' : '' }}">
+                            <i class="bi bi-person-dash-fill"></i>
+                            <span>Resignation</span>
+                        </a>
+                    </li>
+                    
 
                 </ul>
             </div>
