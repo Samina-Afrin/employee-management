@@ -230,14 +230,11 @@ Route::middleware(['auth'])->prefix('performance')->name('performance.')->group(
     Route::delete('/goals/{goal}', [PerformanceController::class, 'destroyGoal'])
         ->name('goals.destroy');
 });
-
 // ==================== REPORTS ====================
 Route::middleware(['auth'])->prefix('reports')->name('reports.')->group(function () {
     Route::get('/',               [ReportController::class, 'index'])->name('index');
-    Route::get('/salary',         [ReportController::class, 'salary'])->name('salary');
     Route::get('/payroll',        [ReportController::class, 'payroll'])->name('payroll');
     Route::get('/loan',           [ReportController::class, 'loan'])->name('loan');
-    Route::get('/salary/export',  [ReportController::class, 'exportSalary'])->name('salary.export');
     Route::get('/payroll/export', [ReportController::class, 'exportPayroll'])->name('payroll.export');
     Route::get('/loan/export',    [ReportController::class, 'exportLoan'])->name('loan.export');
 });

@@ -1,169 +1,109 @@
 @extends('layouts.master')
-
 @section('title', 'Loan Report')
 
 @section('content')
-<div class="container-fluid">
+<style>
+    @page { size: A4 landscape; margin: 10mm; }
 
-    {{-- Header --}}
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-            <h4 class="mb-1">Loan Report</h4>
-            <p class="text-muted mb-0">All employee loan records</p>
-        </div>
-        <div>
-            <a href="{{ route('reports.index') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Back</a>
-            <a href="{{ route('reports.loan.export') }}" class="btn btn-success"><i class="bi bi-download"></i> Export CSV</a>
-            <button onclick="window.print()" class="btn btn-outline-dark"><i class="bi bi-printer"></i> Print</button>
-        </div>
+    @media print {
+        nav, aside, header, footer, .navbar, .sidebar, .main-sidebar, .main-header, .no-print { display: none !important; }
+        body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        .content-wrapper, .main-content, .page-content, main { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+        .card { box-shadow: none !important; }
+
+        /* Summary card gulo pashapashi thakbe */
+        .summary-row { display: flex !important; flex-wrap: nowrap !important; }
+        .summary-row > div { flex: 0 0 33.3333% !important; max-width: 33.3333% !important; }
+        .summary-row .card { border: 1px solid #999 !important; }
+
+        table { font-size: 12px; }
+        tr { page-break-inside: avoid; }
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+    <h3 class="mb-0">Loan Report</h3>
+    <div>
+        <a href="{{ route('reports.loan.export', request()->query()) }}" class="btn btn-success">Download CSV</a>
+        <button onclick="window.print()" class="btn btn-dark">Print Report</button>
     </div>
-
-    {{-- Filter Form --}}
-    <form method="GET" class="row g-2 mb-3">
-        <div class="col-md-3">
-            <select name="status" class="form-select">
-                <option value="">All Status</option>
-                <option value="pending" @selected($status=='pending')>Pending</option>
-                <option value="approved" @selected($status=='approved')>Approved</option>
-                <option value="paid" @selected($status=='paid')>Paid</option>
-                <option value="rejected" @selected($status=='rejected')>Rejected</option>
-            </select>
-        </div>
-        <div class="col-md-2"><button class="btn btn-primary w-100">Filter</button></div>
-    </form>
-
-    
-    <div class="row g-2 mb-3" id="summaryRow">
-        <div class="col-md-3 summary-col">
-            <div class="card bg-light">
-                <div class="card-body p-2 text-center">
-                    <small>Total Loans</small>
-                    <h5 class="mb-0">{{ $summary['count'] }}</h5>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 summary-col">
-            <div class="card bg-light">
-                <div class="card-body p-2 text-center">
-                    <small>Total Amount</small>
-                    <h5 class="mb-0">৳{{ number_format($summary['total_amount'], 2) }}</h5>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 summary-col">
-            <div class="card bg-light">
-                <div class="card-body p-2 text-center">
-                    <small>Approved / Pending / Paid</small>
-                    <h5 class="mb-0">
-                        <span class="text-success">{{ $summary['approved_count'] }}</span> /
-                        <span class="text-warning">{{ $summary['pending_count'] }}</span> /
-                        <span class="text-primary">{{ $summary['paid_count'] }}</span>
-                    </h5>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3 summary-col">
-            <div class="card bg-light">
-                <div class="card-body p-2 text-center">
-                    <small>Outstanding</small>
-                    <h5 class="mb-0">৳{{ number_format($summary['total_amount'] - $summary['paid_total'], 2) }}</h5>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Loan Table --}}
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover table-bordered mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>#</th><th>Employee</th><th>Department</th><th>Designation</th>
-                            <th class="text-end">Amount</th><th>Installment</th><th>Applied</th><th>Status</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($loans as $l)
-                            @php
-                                $badge = match($l->status) {
-                                    'approved'=>'success','paid'=>'primary','pending'=>'warning','rejected'=>'danger',default=>'secondary'
-                                };
-                            @endphp
-                            <tr>
-                                <td>{{ $loop->iteration + ($loans->currentPage()-1)*$loans->perPage() }}</td>
-                                <td>{{ $l->employee?->name ?? '—' }}</td>
-                                <td>{{ $l->employee?->department?->name ?? '—' }}</td>
-                                <td>{{ $l->employee?->designation?->name ?? '—' }}</td>
-                                <td class="text-end fw-bold">৳{{ number_format($l->amount, 2) }}</td>
-                                <td>{{ $l->installment ?? '—' }}</td>
-                                <td>{{ $l->created_at?->format('d M Y') }}</td>
-                                <td><span class="badge bg-{{ $badge }}">{{ ucfirst($l->status) }}</span></td>
-                            </tr>
-                        @empty
-                            <tr><td colspan="8" class="text-center text-muted py-4">No loan records found.</td></tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-    <div class="mt-3">{{ $loans->withQueryString()->links() }}</div>
 </div>
 
-@push('styles')
-<style>
-/* ===== Print CSS ===== */
-@media print {
+<form method="GET" action="{{ route('reports.loan') }}" class="row g-2 mb-4 no-print">
+    <div class="col-md-4">
+        <label class="form-label small text-muted mb-0">Loan Type</label>
+        <select name="type" class="form-select" onchange="this.form.submit()">
+            <option value="">All Types</option>
+            <option value="short_term" @selected(request('type') === 'short_term')>Short Term</option>
+            <option value="long_term" @selected(request('type') === 'long_term')>Long Term</option>
+        </select>
+    </div>
+    <div class="col-md-4">
+        <label class="form-label small text-muted mb-0">Status</label>
+        <select name="status" class="form-select" onchange="this.form.submit()">
+            <option value="">All Status</option>
+            <option value="pending" @selected(request('status') === 'pending')>Pending</option>
+            <option value="approved" @selected(request('status') === 'approved')>Approved</option>
+            <option value="rejected" @selected(request('status') === 'rejected')>Rejected</option>
+        </select>
+    </div>
+</form>
 
-    
-    .sidebar-wrapper,
-    .navbar-custom,
-    .footer-custom,
-    .btn,
-    form,
-    .pagination {
-        display: none !important;
-    }
+{{-- Print header --}}
+<div class="text-center mb-3">
+    <h4 class="mb-0">Delta Brac Housing Finance</h4>
+    <h5 class="mb-0">Loan Report</h5>
+    <small class="text-muted">Printed on: {{ now()->format('d M Y, h:i A') }}</small>
+</div>
 
-    .main-wrapper { margin: 0 !important; }
+{{-- Summary: screen o print duitotei pashapashi (col-4) --}}
+<div class="row g-3 mb-3 summary-row">
+    <div class="col-4"><div class="card shadow-sm h-100"><div class="card-body">
+        <div class="text-muted">Total Long Term Loan</div>
+        <h5 class="mb-0">৳ {{ number_format($totalLong, 2) }}</h5>
+    </div></div></div>
+    <div class="col-4"><div class="card shadow-sm h-100"><div class="card-body">
+        <div class="text-muted">Total Short Term Loan</div>
+        <h5 class="mb-0">৳ {{ number_format($totalShort, 2) }}</h5>
+    </div></div></div>
+    <div class="col-4"><div class="card shadow-sm h-100"><div class="card-body">
+        <div class="text-muted">Grand Total</div>
+        <h5 class="mb-0">৳ {{ number_format($grandTotal, 2) }}</h5>
+    </div></div></div>
+</div>
 
-    
-    #summaryRow {
-        display: flex !important;
-        flex-wrap: nowrap !important;
-        gap: 4px !important;
-        width: 100% !important;
-    }
-    #summaryRow .summary-col {
-        flex: 0 0 25% !important;
-        max-width: 25% !important;
-        width: 25% !important;
-    }
-    #summaryRow .card {
-        border: 1px solid #999 !important;
-        box-shadow: none !important;
-        height: 100% !important;
-    }
-    #summaryRow .card-body {
-        padding: 6px !important;
-    }
-    #summaryRow small {
-        font-size: 10px !important;
-        display: block !important;
-    }
-    #summaryRow h5 {
-        font-size: 13px !important;
-        margin-top: 2px !important;
-    }
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th><th>Employee</th><th>Type</th><th class="text-end">Amount</th><th>Date</th>
+                    <th>Lender / Month</th><th>EMI / Purpose</th><th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+            @forelse($loans as $l)
+                <tr>
+                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $l['name'] }}</td>
+                    <td>{{ $l['type'] }}</td>
+                    <td class="text-end">৳ {{ number_format($l['amount'], 2) }}</td>
+                    <td>{{ $l['date'] }}</td>
+                    <td>{{ $l['lender_month'] }}</td>
+                    <td>{{ $l['emi_purpose'] }}</td>
+                    <td>{{ $l['status'] }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="8" class="text-center text-muted py-3">No loans found.</td></tr>
+            @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
 
-    
-    thead { display: table-header-group; }
-    tr { page-break-inside: avoid; }
-
-    .card { box-shadow: none !important; }
-}
-</style>
-@endpush
+<div class="row text-center mt-5 pt-4">
+    <div class="col-4"><hr class="mx-4">Prepared By</div>
+    <div class="col-4"><hr class="mx-4">HR Manager</div>
+    <div class="col-4"><hr class="mx-4">Authorized Signature</div>
+</div>
 @endsection
