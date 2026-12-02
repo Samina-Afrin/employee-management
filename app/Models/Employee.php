@@ -80,4 +80,12 @@ class Employee extends Model
     {
         return $this->hasMany(Payroll::class);
     }
+
+    /**
+     * Provident Fund Account relation
+     */
+    public function providentFundAccount()
+    {
+        return $this->hasOne(ProvidentFundAccount::class);
+    }
 }

@@ -22,6 +22,7 @@ use App\Http\Controllers\PerformanceController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ExitController;
 use App\Http\Controllers\ResignationController;
+use App\Http\Controllers\ProvidentFundController;
 
 Auth::routes();
 
@@ -230,6 +231,7 @@ Route::middleware(['auth'])->prefix('performance')->name('performance.')->group(
     Route::delete('/goals/{goal}', [PerformanceController::class, 'destroyGoal'])
         ->name('goals.destroy');
 });
+
 // ==================== REPORTS ====================
 Route::middleware(['auth'])->prefix('reports')->name('reports.')->group(function () {
     Route::get('/',               [ReportController::class, 'index'])->name('index');
@@ -237,4 +239,42 @@ Route::middleware(['auth'])->prefix('reports')->name('reports.')->group(function
     Route::get('/loan',           [ReportController::class, 'loan'])->name('loan');
     Route::get('/payroll/export', [ReportController::class, 'exportPayroll'])->name('payroll.export');
     Route::get('/loan/export',    [ReportController::class, 'exportLoan'])->name('loan.export');
+});
+
+// ==================== PROVIDENT FUND ====================
+Route::middleware(['auth'])->group(function () {
+    Route::prefix('provident-fund')->name('provident-fund.')->group(function () {
+
+        // List
+        Route::get('/', [ProvidentFundController::class, 'index'])
+            ->name('index');
+
+        // Create
+        Route::get('/create', [ProvidentFundController::class, 'create'])
+            ->name('create');
+
+        Route::post('/', [ProvidentFundController::class, 'store'])
+            ->name('store');
+
+        // Monthly Contribution (Payroll থেকে)
+        Route::post('/contribution', [ProvidentFundController::class, 'monthlyContribution'])
+            ->name('contribution');
+
+        // Show / Edit / Update / Delete
+        Route::get('/{providentFund}', [ProvidentFundController::class, 'show'])
+            ->name('show');
+
+        Route::get('/{providentFund}/edit', [ProvidentFundController::class, 'edit'])
+            ->name('edit');
+
+        Route::put('/{providentFund}', [ProvidentFundController::class, 'update'])
+            ->name('update');
+
+        Route::delete('/{providentFund}', [ProvidentFundController::class, 'destroy'])
+            ->name('destroy');
+
+        // Settlement
+        Route::post('/{providentFund}/settle', [ProvidentFundController::class, 'settle'])
+            ->name('settle');
+    });
 });

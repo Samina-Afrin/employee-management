@@ -117,6 +117,15 @@
                         </a>
                     </li>
 
+                    <!-- ✅ PROVIDENT FUND (NEW) -->
+                    <li class="sidebar-menu-item">
+                        <a href="{{ route('provident-fund.index') }}"
+                           class="sidebar-menu-link {{ request()->is('provident-fund*') ? 'active' : '' }}">
+                            <i class="bi bi-piggy-bank-fill"></i>
+                            <span>Provident Fund</span>
+                        </a>
+                    </li>
+
                     <li class="sidebar-menu-item">
                         <a href="{{ route('recruitment.index') }}"
                            class="sidebar-menu-link {{ request()->is('recruitment*') ? 'active' : '' }}">
@@ -190,11 +199,6 @@
                         </a>
                     </li>
 
-                  
-
-                   
-
-                    
                     <li class="sidebar-menu-item">
                         <a class="sidebar-menu-link d-flex justify-content-between align-items-center
                                   {{ request()->is('performance*') ? 'active' : '' }}"
@@ -244,7 +248,6 @@
                         </a>
                     </li>
 
-                    
                     <li class="sidebar-menu-item">
                         <a class="sidebar-menu-link d-flex justify-content-between align-items-center
                                   {{ request()->is('reports*') ? 'active' : '' }}"
@@ -293,14 +296,15 @@
                             </ul>
                         </div>
                     </li>
-                       <li class="sidebar-menu-item">
+
+                    <li class="sidebar-menu-item">
                         <a href="{{ route('exits.index') }}"
                            class="sidebar-menu-link {{ request()->is('exits*') ? 'active' : '' }}">
                             <i class="bi bi-box-arrow-right"></i>
                             <span>Employee Exit</span>
                         </a>
                     </li>
-                    
+
                     <li class="sidebar-menu-item">
                         <a href="{{ route('resignations.index') }}"
                            class="sidebar-menu-link {{ request()->is('resignations*') ? 'active' : '' }}">
@@ -308,7 +312,6 @@
                             <span>Resignation</span>
                         </a>
                     </li>
-                    
 
                 </ul>
             </div>
@@ -422,6 +425,14 @@
                             <a class="dropdown-item" href="{{ route('company-assets.create') }}">
                                 <i class="bi bi-laptop"></i>
                                 Add Company Asset
+                            </a>
+                        </li>
+
+                        <!-- ✅ PROVIDENT FUND Quick Action (NEW) -->
+                        <li>
+                            <a class="dropdown-item" href="{{ route('provident-fund.create') }}">
+                                <i class="bi bi-piggy-bank"></i>
+                                Open Provident Fund
                             </a>
                         </li>
 
