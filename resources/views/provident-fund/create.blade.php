@@ -5,7 +5,7 @@ Blade
 
 @section('content')
 <div class="container">
-    <h3 class="mb-3">New Provident Fund Account</h3>
+    <h3 class="mb-3"> Provident Fund Account</h3>
 
     @if(session('error'))
         <div class="alert alert-danger">{{ session('error') }}</div>
@@ -43,9 +43,7 @@ Blade
                    class="form-control"
                    value="{{ old('month', now()->format('Y-m')) }}"
                    required>
-            <small class="text-muted">
-                অ্যাকাউন্ট তৈরি হওয়ার সাথে সাথে এই মাসের কন্ট্রিবিউশন হিসাব হয়ে Employee Total, Company Total, Interest ও Grand Total যুক্ত হবে।
-            </small>
+            
         </div>
 
         <div>
